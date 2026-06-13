@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#0B0B0B"/>
+  <circle cx="200" cy="200" r="80" fill="#00C4CC" opacity="0.2"/>
+  <text x="200" y="205" text-anchor="middle" fill="#B6FF00" font-family="system-ui,sans-serif" font-size="14">Presentation</text>
+</svg>

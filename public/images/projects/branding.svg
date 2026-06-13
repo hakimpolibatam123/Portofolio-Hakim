@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#fafafa"/>
+  <circle cx="400" cy="180" r="80" fill="#6366f1"/>
+  <rect x="320" y="280" width="160" height="20" rx="4" fill="#18181b"/>
+  <rect x="280" y="310" width="240" height="12" rx="4" fill="#a1a1aa"/>
+  <rect x="200" y="350" width="80" height="30" rx="15" fill="#6366f1"/>
+  <rect x="300" y="350" width="80" height="30" rx="15" fill="#ec4899"/>
+  <rect x="400" y="350" width="80" height="30" rx="15" fill="#f59e0b"/>
+  <rect x="500" y="350" width="80" height="30" rx="15" fill="#10b981"/>
+  <text x="400" y="420" text-anchor="middle" fill="#71717a" font-family="system-ui,sans-serif" font-size="18">Brand Identity Kit</text>
+</svg>

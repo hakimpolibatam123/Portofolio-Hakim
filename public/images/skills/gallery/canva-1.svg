@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#0B0B0B"/>
+  <rect x="20" y="20" width="360" height="360" rx="12" fill="#141414" stroke="#1A1A1A"/>
+  <text x="200" y="200" text-anchor="middle" fill="#B6FF00" font-family="system-ui,sans-serif" font-size="14">Canva Design</text>
+</svg>

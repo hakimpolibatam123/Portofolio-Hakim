@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <rect width="200" height="200" rx="20" fill="#000000"/>
+  <rect x="40" y="50" width="120" height="100" rx="8" fill="#1a1a1a" stroke="#B6FF00" stroke-width="2"/>
+  <polygon points="85,75 85,125 125,100" fill="#B6FF00"/>
+  <text x="100" y="185" text-anchor="middle" fill="#B6FF00" font-family="system-ui,sans-serif" font-size="10">CapCut</text>
+</svg>

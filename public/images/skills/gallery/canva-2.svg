@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#050505"/>
+  <rect x="40" y="60" width="320" height="200" rx="8" fill="#00C4CC" opacity="0.3"/>
+  <text x="200" y="200" text-anchor="middle" fill="#B6FF00" font-family="system-ui,sans-serif" font-size="14">Social Media Post</text>
+</svg>

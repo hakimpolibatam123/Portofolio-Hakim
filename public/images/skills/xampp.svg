@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <rect width="200" height="200" rx="20" fill="#FB7D00"/>
+  <text x="100" y="95" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="22" font-weight="bold">XAMPP</text>
+  <rect x="50" y="110" width="100" height="8" rx="4" fill="#fff" opacity="0.6"/>
+  <text x="100" y="185" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="10" opacity="0.8">XAMPP</text>
+</svg>

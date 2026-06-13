@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#050505"/>
+  <circle cx="200" cy="180" r="80" fill="#141414" stroke="#B6FF00" stroke-width="2"/>
+  <ellipse cx="200" cy="340" rx="100" ry="70" fill="#141414"/>
+  <circle cx="200" cy="180" r="70" fill="#0B0B0B" stroke="#B6FF00" stroke-width="1" opacity="0.5"/>
+  <text x="200" y="380" text-anchor="middle" fill="#B3B3B3" font-family="system-ui,sans-serif" font-size="12">Profile Photo</text>
+</svg>

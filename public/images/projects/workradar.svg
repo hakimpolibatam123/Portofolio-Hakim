@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#050505"/>
+  <rect x="40" y="40" width="720" height="370" rx="12" fill="#0B0B0B" stroke="#1A1A1A"/>
+  <rect x="80" y="80" width="200" height="280" rx="8" fill="#141414" stroke="#B6FF00" stroke-width="1"/>
+  <text x="400" y="210" text-anchor="middle" fill="#B6FF00" font-family="system-ui,sans-serif" font-size="18" font-weight="bold">Workradar</text>
+  <text x="400" y="420" text-anchor="middle" fill="#B3B3B3" font-family="system-ui,sans-serif" font-size="16">Mobile Workforce App</text>
+</svg>
