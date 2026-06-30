@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
-  <rect width="800" height="450" fill="#050505"/>
-  <rect x="40" y="40" width="720" height="370" rx="12" fill="#0B0B0B" stroke="#1A1A1A"/>
-  <circle cx="400" cy="200" r="60" fill="#141414" stroke="#B6FF00"/>
-  <text x="400" y="205" text-anchor="middle" fill="#B6FF00" font-family="system-ui,sans-serif" font-size="18" font-weight="bold">Petshop</text>
-  <text x="400" y="420" text-anchor="middle" fill="#B3B3B3" font-family="system-ui,sans-serif" font-size="16">CMS System</text>
-</svg>

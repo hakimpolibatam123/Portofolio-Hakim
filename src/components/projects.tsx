@@ -21,7 +21,11 @@ export function Projects() {
 
   const filtered = activeTool === "all"
     ? projects
-    : projects.filter((p) => p.tool === activeTool);
+    : projects.filter((p) => {
+        if (!p.tool) return false;
+        const tools = p.tool.split(",").map((t) => t.trim().toLowerCase());
+        return tools.includes(activeTool.toLowerCase());
+      });
 
   return (
     <section id="projects" className="py-20 md:py-28">

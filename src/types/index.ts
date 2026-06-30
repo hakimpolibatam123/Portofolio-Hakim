@@ -16,6 +16,14 @@ export interface Project {
   tool?: string;
   liveUrl?: string;
   githubUrl?: string;
+  images?: string[];
+  techStack?: { name: string; icon: string }[];
+  liveDemo?: string;
+  github?: string;
+  features?: string[];
+  totalTech?: number;
+  mainFeatures?: number;
+  liveDemoLabel?: string;
 }
 
 export interface Certificate {

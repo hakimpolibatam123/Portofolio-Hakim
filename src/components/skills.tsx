@@ -1,111 +1,335 @@
 "use client";
 
-import { SiFlutter, SiLaravel, SiCanva, SiFigma, SiXampp } from "react-icons/si";
-import { FaHtml5, FaCss3Alt, FaGithub } from "react-icons/fa";
+import { motion } from "framer-motion";
+import {
+  SiXampp,
+  SiFirebase,
+  SiCanva,
+  SiJavascript,
+  SiFlutter,
+  SiLaravel,
+  SiDart,
+  SiPhp,
+  SiObsstudio,
+} from "react-icons/si";
+import { FaGithub, FaHtml5, FaCss3Alt, FaFigma, FaReact } from "react-icons/fa";
 import { VscVscode } from "react-icons/vsc";
-import { SectionTitle } from "@/components/section-title";
+import { TbApi } from "react-icons/tb";
+import { Sparkles } from "lucide-react";
+import type { Skill } from "@/types";
 
-type SkillEntry = {
+/* ──────────────────────────────────────────────
+   Text-based fallback icon (for missing react-icons)
+────────────────────────────────────────────── */
+function TextIcon({ label, color }: { label: string; color: string }) {
+  return (
+    <span
+      style={{
+        color,
+        fontWeight: 800,
+        fontSize: label.length > 2 ? "14px" : "18px",
+        lineHeight: 1,
+        fontFamily: "Inter, sans-serif",
+        letterSpacing: "-0.02em",
+      }}
+    >
+      {label}
+    </span>
+  );
+}
+
+/* ──────────────────────────────────────────────
+   Skill definition
+────────────────────────────────────────────── */
+type SkillItem = {
   id: string;
   name: string;
+  category: string;
+  color: string;
   icon: React.ReactNode;
 };
 
-const allSkills: SkillEntry[] = [
-  // Row 1
-  { id: "vscode",      name: "VS Code",           icon: <VscVscode  size={40} color="#007ACC" /> },
-  { id: "github",      name: "GitHub",            icon: <FaGithub   size={40} color="#ffffff" /> },
-  { id: "figma",       name: "Figma",             icon: <SiFigma    size={40} color="#F24E1E" /> },
-  { id: "flutter",     name: "Flutter",           icon: <SiFlutter      size={40} color="#54C5F8" /> },
-  { id: "laravel",     name: "Laravel",           icon: <SiLaravel      size={40} color="#FF2D20" /> },
-  { id: "css",         name: "CSS3",              icon: <FaCss3Alt      size={40} color="#264de4" /> },
-  // Row 2
-  { id: "html",        name: "HTML5",             icon: <FaHtml5        size={40} color="#e34c26" /> },
-  { id: "xampp",       name: "XAMPP",             icon: <SiXampp        size={40} color="#FB7A24" /> },
+const skillItems: SkillItem[] = [
+  {
+    id: "vscode",
+    name: "VS Code",
+    category: "CODE EDITOR",
+    color: "#007ACC",
+    icon: <VscVscode size={32} color="#007ACC" />,
+  },
+  {
+    id: "xampp",
+    name: "XAMPP",
+    category: "LOCAL SERVER",
+    color: "#FB7A24",
+    icon: <SiXampp size={32} color="#FB7A24" />,
+  },
+  {
+    id: "firebase",
+    name: "Firebase",
+    category: "BACKEND SERVICE",
+    color: "#FFCA28",
+    icon: <SiFirebase size={32} color="#FFCA28" />,
+  },
+  {
+    id: "api",
+    name: "API",
+    category: "WEB SERVICE",
+    color: "#84cc16",
+    icon: <TbApi size={32} color="#84cc16" />,
+  },
   {
     id: "illustrator",
     name: "Adobe Illustrator",
-    icon: (
-      <span style={{ color: "#FF9A00", fontWeight: "bold", fontSize: "20px", lineHeight: 1 }}>
-        Ai
-      </span>
-    ),
+    category: "VECTOR ART",
+    color: "#FF9A00",
+    icon: <TextIcon label="Ai" color="#FF9A00" />,
   },
-  { id: "photoshop",   name: "Adobe Photoshop",   icon: <span style={{ color: "#31A8FF", fontWeight: "bold", fontSize: "20px", lineHeight: 1 }}>Ps</span> },
-  { id: "canva",       name: "Canva",             icon: <SiCanva        size={40} color="#00C4CC" /> },
+  {
+    id: "photoshop",
+    name: "Adobe Photoshop",
+    category: "IMAGE EDITING",
+    color: "#31A8FF",
+    icon: <TextIcon label="Ps" color="#31A8FF" />,
+  },
+  {
+    id: "word",
+    name: "Microsoft Word",
+    category: "DOCUMENT",
+    color: "#0078D4",
+    icon: <TextIcon label="W" color="#0078D4" />,
+  },
+  {
+    id: "excel",
+    name: "Microsoft Excel",
+    category: "SPREADSHEET",
+    color: "#217346",
+    icon: <TextIcon label="X" color="#217346" />,
+  },
+  {
+    id: "powerpoint",
+    name: "Microsoft PowerPoint",
+    category: "PRESENTATION",
+    color: "#D24726",
+    icon: <TextIcon label="P" color="#D24726" />,
+  },
+  {
+    id: "outlook",
+    name: "Microsoft Outlook",
+    category: "EMAIL",
+    color: "#0078D4",
+    icon: <TextIcon label="OL" color="#0078D4" />,
+  },
   {
     id: "capcut",
     name: "CapCut",
-    icon: (
-      <span style={{ color: "#84cc16", fontWeight: "bold", fontSize: "20px", lineHeight: 1 }}>
-        CC
-      </span>
-    ),
+    category: "VIDEO EDITING",
+    color: "#84cc16",
+    icon: <TextIcon label="CC" color="#84cc16" />,
+  },
+  {
+    id: "canva",
+    name: "Canva",
+    category: "LAYOUT DESIGN",
+    color: "#00C4CC",
+    icon: <SiCanva size={32} color="#00C4CC" />,
+  },
+  {
+    id: "github",
+    name: "GitHub",
+    category: "VERSION CONTROL",
+    color: "#ffffff",
+    icon: <FaGithub size={32} color="#ffffff" />,
+  },
+  {
+    id: "claude",
+    name: "AI Claude",
+    category: "AI ASSISTANT",
+    color: "#D97757",
+    icon: <Sparkles size={32} color="#D97757" />,
+  },
+  {
+    id: "html",
+    name: "HTML",
+    category: "MARKUP",
+    color: "#E34F26",
+    icon: <FaHtml5 size={32} color="#E34F26" />,
+  },
+  {
+    id: "css",
+    name: "CSS",
+    category: "STYLING",
+    color: "#1572B6",
+    icon: <FaCss3Alt size={32} color="#1572B6" />,
+  },
+  {
+    id: "javascript",
+    name: "JavaScript",
+    category: "SCRIPTING",
+    color: "#F7DF1E",
+    icon: <SiJavascript size={32} color="#F7DF1E" />,
+  },
+  {
+    id: "flutter",
+    name: "Flutter",
+    category: "MOBILE FRAMEWORK",
+    color: "#54C5F8",
+    icon: <SiFlutter size={32} color="#54C5F8" />,
+  },
+  {
+    id: "laravel",
+    name: "Laravel",
+    category: "PHP FRAMEWORK",
+    color: "#FF2D20",
+    icon: <SiLaravel size={32} color="#FF2D20" />,
+  },
+  {
+    id: "dart",
+    name: "Dart",
+    category: "PROGRAMMING LANG",
+    color: "#0175C2",
+    icon: <SiDart size={32} color="#0175C2" />,
+  },
+  {
+    id: "php",
+    name: "PHP",
+    category: "BACKEND LANG",
+    color: "#777BB4",
+    icon: <SiPhp size={32} color="#777BB4" />,
+  },
+  {
+    id: "obs",
+    name: "OBS Studio",
+    category: "STREAMING",
+    color: "#ffffff",
+    icon: <SiObsstudio size={32} color="#ffffff" />,
+  },
+  {
+    id: "figma",
+    name: "Figma",
+    category: "UI/UX DESIGN",
+    color: "#F24E1E",
+    icon: <FaFigma size={32} color="#F24E1E" />,
+  },
+  {
+    id: "react",
+    name: "React",
+    category: "FRONTEND LIB",
+    color: "#61DAFB",
+    icon: <FaReact size={32} color="#61DAFB" />,
   },
 ];
 
-const row1 = allSkills.slice(0, 6);
-const row2 = allSkills.slice(6);
-
-function IconBubble({ skill }: { skill: SkillEntry }) {
-  return (
-    <div className="skill-icon-bubble" title={skill.name}>
-      {skill.icon}
-    </div>
-  );
+/* ──────────────────────────────────────────────
+   Hex → rgba helper
+────────────────────────────────────────────── */
+function hexToRgba(hex: string, alpha: number): string {
+  const c = hex.replace("#", "");
+  const r = parseInt(c.slice(0, 2), 16);
+  const g = parseInt(c.slice(2, 4), 16);
+  const b = parseInt(c.slice(4, 6), 16);
+  if (isNaN(r) || isNaN(g) || isNaN(b)) return `rgba(255,255,255,${alpha})`;
+  return `rgba(${r},${g},${b},${alpha})`;
 }
 
-function MarqueeRow({
-  items,
-  reverse = false,
-  duration = "20s",
+/* ──────────────────────────────────────────────
+   SkillCard — exported so skills/page.tsx can reuse it.
+   Accepts the legacy Skill type from @/data/skills too.
+────────────────────────────────────────────── */
+export function SkillCard({
+  skill,
+  index = 0,
 }: {
-  items: SkillEntry[];
-  reverse?: boolean;
-  duration?: string;
+  skill: Skill;
+  index?: number;
 }) {
-  const tripled = [...items, ...items, ...items];
+  // Try to find matching item for icon/color; fall back to generic
+  const item = skillItems.find((s) => s.id === skill.id);
+  const color = item?.color ?? "#84cc16";
+  const icon = item?.icon ?? <TextIcon label={skill.name.slice(0, 2).toUpperCase()} color={color} />;
+  const category = item?.category ?? "";
 
   return (
-    <div
-      className="overflow-hidden w-full"
-      style={{
-        maskImage: "linear-gradient(to right, transparent, black 12%, black 88%, transparent)",
-        WebkitMaskImage: "linear-gradient(to right, transparent, black 12%, black 88%, transparent)",
-      }}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.35, delay: index * 0.04 }}
+      className="skill-card"
     >
       <div
-        className="flex gap-8 w-max"
-        style={{
-          animation: `${reverse ? "marquee-reverse" : "marquee"} ${duration} linear infinite`,
-        }}
-        onMouseEnter={(e) =>
-          ((e.currentTarget as HTMLElement).style.animationPlayState = "paused")
-        }
-        onMouseLeave={(e) =>
-          ((e.currentTarget as HTMLElement).style.animationPlayState = "running")
-        }
+        className="skill-card__icon-box"
+        style={{ background: hexToRgba(color, 0.15) }}
       >
-        {tripled.map((skill, i) => (
-          <IconBubble key={`${skill.id}-${i}`} skill={skill} />
-        ))}
+        {icon}
       </div>
-    </div>
+      <span className="skill-card__name">{skill.name}</span>
+      {category && (
+        <span className="skill-card__category">{category}</span>
+      )}
+    </motion.div>
   );
 }
 
+/* ──────────────────────────────────────────────
+   Internal card using SkillItem (for the section)
+────────────────────────────────────────────── */
+function SkillItemCard({ item, index }: { item: SkillItem; index: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.35, delay: index * 0.03 }}
+      className="skill-card"
+    >
+      <div
+        className="skill-card__icon-box"
+        style={{ background: hexToRgba(item.color, 0.15) }}
+      >
+        {item.icon}
+      </div>
+      <span className="skill-card__name">{item.name}</span>
+      <span className="skill-card__category">{item.category}</span>
+    </motion.div>
+  );
+}
+
+/* ──────────────────────────────────────────────
+   Skills Section
+────────────────────────────────────────────── */
 export function Skills() {
   return (
     <section id="skills" className="py-20 md:py-28 bg-[#050505]">
-      <div className="mx-auto max-w-[1440px] px-4 md:px-8">
-        <SectionTitle
-          title="Skills"
-          subtitle="Applications and tools I use daily"
-        />
+      <div className="mx-auto max-w-[1400px] px-4 md:px-8">
 
-        <div className="mt-12 flex flex-col gap-8">
-          <MarqueeRow items={row1} reverse={false} duration="20s" />
-          <MarqueeRow items={row2} reverse={true}  duration="25s" />
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-12"
+        >
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
+            Skill &amp; Tools
+          </h2>
+          <div
+            className="mx-auto mt-4 rounded-full"
+            style={{
+              width: 48,
+              height: 4,
+              background: "#84cc16",
+              boxShadow: "0 0 14px rgba(132,204,22,0.55)",
+            }}
+          />
+        </motion.div>
+
+        {/* Grid */}
+        <div className="skills-grid">
+          {skillItems.map((item, i) => (
+            <SkillItemCard key={item.id} item={item} index={i} />
+          ))}
         </div>
       </div>
     </section>

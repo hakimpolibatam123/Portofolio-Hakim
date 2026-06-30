@@ -6,7 +6,7 @@ export const certificates: Certificate[] = [
     title: "PBL - TA 2024/2025 Ganjil",
     issuer: "Politeknik Negeri Batam",
     category: "Web Development",
-    year: "2026",
+    year: "2025",
     date: "12 May 2026",
     image: "/certificates/cert-pbl-ganjil-2024.jpg",
     description: "Project Based Learning - Aplikasi CMS untuk Website UMKM"

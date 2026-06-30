@@ -7,19 +7,19 @@ import { experiences } from "@/data/experience";
 import { cn } from "@/lib/utils";
 
 export function Experience() {
-  const [activeTab, setActiveTab] = useState<"proyek" | "kerja" | "magang">("proyek");
+  const [activeTab, setActiveTab] = useState<"projects" | "work" | "internship">("projects");
 
   const tabs = [
-    { id: "proyek", label: "Pengalaman Proyek" },
-    { id: "kerja", label: "Pengalaman Kerja" },
-    { id: "magang", label: "Pengalaman Magang" },
+    { id: "projects",   label: "Project Experience" },
+    { id: "work",       label: "Work Experience" },
+    { id: "internship", label: "Internship Experience" },
   ] as const;
   return (
     <section id="experience" className="py-20 md:py-28">
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
         <SectionTitle
           title="Experience & Journey"
-          subtitle="Jejak langkah profesional dan akademis saya"
+          subtitle="My professional and academic milestones"
         />
 
         {/* Tabs */}
